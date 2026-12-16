@@ -11,6 +11,10 @@ from i19serial_ui.parameters.queue import ElementType, QueueElement
 
 QUEUE_WINDOW_SIZE = (800, 400)
 
+SLEEP_PLAN = "sleep"
+TEMPERATURE_PLAN = "run_temperature_ramp"
+LASER_PLAN = "run_laser_plan"
+
 
 class RunQueueUI(QtWidgets.QWidget):
     """A new window to handle/view to the queue."""
@@ -43,17 +47,17 @@ class RunQueueUI(QtWidgets.QWidget):
     def _connect_params_buttons(self):
         self.params_ui.queue_sleep.clicked.connect(
             lambda: self.update_queue_with_parametric(
-                "sleep", ElementType.SLEEP, self.params_ui.sleep_box
+                SLEEP_PLAN, ElementType.SLEEP, self.params_ui.sleep_box
             )
         )
         self.params_ui.queue_light.clicked.connect(
             lambda: self.update_queue_with_parametric(
-                "run_laser_plan", ElementType.LASER, self.params_ui.light_box
+                LASER_PLAN, ElementType.LASER, self.params_ui.light_box
             )
         )
         self.params_ui.queue_temp.clicked.connect(
             lambda: self.update_queue_with_parametric(
-                "run_temperature_ramp", ElementType.TEMPERATURE, self.params_ui.temp_box
+                TEMPERATURE_PLAN, ElementType.TEMPERATURE, self.params_ui.temp_box
             )
         )
 
